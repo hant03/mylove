@@ -227,6 +227,24 @@
   $('#pl-replay').addEventListener('click', function () { if (ready) { yt.seekTo(0); play(); } });
   $('#pl-video').addEventListener('click', function () { mv.classList.contains('is-open') ? pause() : play(); });
   $('#mv-close').addEventListener('click', pause);
+  // Kéo khung video sang chỗ khác cho đỡ che nội dung
+  (function drag() {
+    var head = $('.mv__head'), sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      var r = mv.getBoundingClientRect();
+      on = true; sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+      mv.classList.add('is-dragging'); head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var x = Math.min(Math.max(ox + e.clientX - sx, 4), window.innerWidth - mv.offsetWidth - 4);
+      var y = Math.min(Math.max(oy + e.clientY - sy, 60), window.innerHeight - mv.offsetHeight - 70);
+      mv.style.left = x + 'px'; mv.style.top = y + 'px'; mv.style.right = 'auto'; mv.style.bottom = 'auto';
+    });
+    function end() { on = false; mv.classList.remove('is-dragging'); }
+    head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+  })();
   $('#to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
   /* ---------- Mở thiệp ---------- */
