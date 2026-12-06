@@ -11,8 +11,9 @@
   <meta name="robots" content="noindex, nofollow, noimageindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/art/bouquet.webp">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body class="is-locked">
 
@@ -109,17 +110,27 @@
   <canvas class="stars" id="stars" aria-hidden="true"></canvas>
   <div class="shooting" aria-hidden="true"><i></i><i></i></div>
 
-  <!-- ============ MỞ THIỆP ============ -->
-  <section class="intro" id="intro">
-    <div class="intro__card">
-      <svg class="intro__crown" aria-hidden="true"><use href="#i-crown"/></svg>
-      <p class="intro__hb neon">Happy Birthday</p>
-      <h1 class="intro__title neon">Chapter <span data-bind="chapter">24</span></h1>
-      <p class="intro__to">Gửi <b data-bind="name">Trần Minh Đức</b> <svg><use href="#i-heart"/></svg></p>
-      <p class="intro__date" id="intro-date"></p>
-      <button class="btn btn--glow" id="open-btn" type="button">Mở thiệp <svg><use href="#i-heart"/></svg></button>
-      <p class="intro__hint">Bật âm thanh để nghe nhạc nền nhé</p>
+  <!-- ============ MỞ THIỆP (phong bì) ============ -->
+  <section class="intro" id="intro" aria-label="Mở thiệp">
+    <div class="intro__clouds" aria-hidden="true"></div>
+    <img class="intro__balloons" src="assets/art/balloons.webp" alt="" aria-hidden="true">
+    <img class="intro__bouquet" src="assets/art/bouquet.webp" alt="" aria-hidden="true">
+    <p class="intro__eyebrow neon">Happy Birthday</p>
+    <div class="envelope" id="envelope">
+      <div class="envelope__back"></div>
+      <div class="envelope__letter">
+        <svg class="letter__crown" aria-hidden="true"><use href="#i-crown"/></svg>
+        <p class="letter__hb">Happy Birthday</p>
+        <p class="letter__title">Chapter <span data-bind="chapter">24</span></p>
+        <p class="letter__to">Gửi <b data-bind="name">Trần Minh Đức</b></p>
+        <p class="letter__date" id="intro-date"></p>
+      </div>
+      <div class="envelope__front"></div>
+      <div class="envelope__flap"></div>
+      <button class="envelope__seal" id="open-btn" type="button" aria-label="Mở thiệp"><svg><use href="#i-heart"/></svg></button>
     </div>
+    <p class="intro__tap">Chạm vào con dấu để mở thiệp <svg><use href="#i-heart-line"/></svg></p>
+    <p class="intro__hint">Bật âm thanh để nghe nhạc nền nhé</p>
   </section>
 
   <!-- ============ THANH ĐIỀU HƯỚNG ============ -->
@@ -142,10 +153,8 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <div class="hero__deco" aria-hidden="true">
-        <svg class="balloon b1"><use href="#i-balloon"/></svg>
-        <svg class="balloon b2"><use href="#i-balloon"/></svg>
-        <svg class="bouquet"><use href="#i-bouquet"/></svg>
-        <svg class="teddy"><use href="#i-teddy"/></svg>
+        <img class="balloons" src="assets/art/balloons.webp" alt="" data-parallax="-0.12">
+        <img class="bouquet" src="assets/art/bouquet.webp" alt="" data-parallax="0.06">
       </div>
 
       <div class="hero__text" data-reveal>
@@ -171,7 +180,7 @@
           <ul class="checks" data-list="hero.wishes"></ul>
         </aside>
       </div>
-      <div class="cloudbank cloudbank--hero" aria-hidden="true"></div>
+      <div class="cloudbank" aria-hidden="true"></div>
     </section>
 
     <!-- ============ OUR JOURNEY ============ -->
@@ -189,6 +198,7 @@
 
     <!-- ============ MY 24 + GALLERY ============ -->
     <section class="duo duo--a" id="my24">
+      <div class="clouds-deco" aria-hidden="true"><span class="cl cl--1" data-parallax="0.1"></span><span class="cl cl--2" data-parallax="-0.08"></span></div>
       <div class="wrap duo__grid">
         <article class="card-night my24" data-reveal>
           <div class="my24__text">
@@ -217,6 +227,7 @@
 
     <!-- ============ THANK YOU + LƯU BÚT ============ -->
     <section class="duo duo--b" id="thanks">
+      <div class="clouds-deco" aria-hidden="true"><span class="cl cl--3" data-parallax="0.08"></span><span class="cl cl--4" data-parallax="-0.1"></span></div>
       <div class="wrap duo__grid duo__grid--b">
         <article class="paper-card thanks" data-reveal>
           <div class="thanks__text">
@@ -250,6 +261,7 @@
 
     <!-- ============ WISH FOR US + THƯ ============ -->
     <section class="finale" id="wish">
+      <div class="clouds-deco" aria-hidden="true"><span class="cl cl--5" data-parallax="0.1"></span></div>
       <div class="wrap finale__grid">
         <article class="paper-card wish" data-reveal>
           <div class="wish__text">
@@ -265,7 +277,7 @@
         </article>
 
         <article class="letter" data-reveal style="--d:.1s">
-          <h2 class="letter__to">Gửi anh, <span data-bind="name"></span> <svg><use href="#i-heart-line"/></svg></h2>
+          <h2 class="letter__head">Gửi anh, <span data-bind="name"></span> <svg><use href="#i-heart-line"/></svg></h2>
           <div class="letter__body" id="letter-body"></div>
           <p class="letter__from">From: <span data-bind="from"></span> <svg><use href="#i-heart-line"/></svg></p>
         </article>
@@ -279,7 +291,7 @@
 
       <div class="skyline" aria-hidden="true">
         <svg class="skyline__city"><use href="#i-skyline"/></svg>
-        <svg class="skyline__couple"><use href="#i-couple"/></svg>
+        <img class="skyline__scene" src="assets/art/couple-city.webp" alt="" loading="lazy">
       </div>
       <p class="footer">Chapter <span data-bind="chapter">24</span> · made with love by <span data-bind="from"></span></p>
     </section>
@@ -311,7 +323,7 @@
     <p class="lightbox__count" id="lb-count"></p>
   </div>
 
-  <script src="js/config.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
