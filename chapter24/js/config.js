@@ -79,10 +79,10 @@ window.LOVE = {
   // Lưu bút: nối với Google Form + Google Sheet để ai cũng thấy lời nhắn.
   // Chưa điền → lời nhắn chỉ lưu trên máy người viết.
   guestbook: {
-    formAction: "",            // https://docs.google.com/forms/d/e/<ID>/formResponse
-    nameField: "",             // entry.xxxxx (câu hỏi "Tên")
-    messageField: "",          // entry.yyyyy (câu hỏi "Lời nhắn")
-    sheetCsv: "",              // https://docs.google.com/spreadsheets/d/<ID>/gviz/tq?tqx=out:csv
+    formAction: "https://docs.google.com/forms/d/e/1FAIpQLSeteuxa8Pq_DkEv93M_Ru01_s2ovTVIgoJOL4xXzAyr9ZlkwQ/formResponse",
+    nameField: "entry.928900369",     // câu hỏi "Tên"
+    messageField: "entry.404403737",  // câu hỏi "Lời nhắn"
+    sheetCsv: "https://docs.google.com/spreadsheets/d/1QzJAVkArFd_FR2RNOqlWoymWnx1CW5VBTZloB6HIoaU/gviz/tq?tqx=out:csv",
     seed: [
       { name: "Hà (em)", message: "Chúc anh tuổi 24 thật nhiều sức khỏe, hạnh phúc và thành công! Em luôn ở đây ♡" }
     ]
