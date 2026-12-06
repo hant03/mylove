@@ -82,10 +82,11 @@ main, .nav, .player { position: relative; z-index: 2; }
   background: radial-gradient(ellipse at 50% 35%, #2f2c6c 0%, #1a1c45 55%, #10132c 100%);
   transition: opacity 1s var(--ease) .1s, visibility 1s .1s; }
 .intro.is-leaving { opacity: 0; visibility: hidden; }
-.intro__clouds { position: absolute; left: -5%; right: -5%; bottom: -10px; height: 190px; pointer-events: none;
-  background: url("../assets/art/cloud-band.webp") repeat-x center bottom / auto 100%; opacity: .95; animation: drift 60s linear infinite; }
-.intro__balloons { position: absolute; top: 4%; left: 2%; width: min(150px, 34vw); animation: floaty 7s ease-in-out infinite; pointer-events: none; }
-.intro__bouquet { position: absolute; left: -4%; bottom: 40px; width: min(260px, 52vw); pointer-events: none; filter: drop-shadow(0 18px 24px rgba(8,6,30,.55)); }
+.intro__clouds { position: absolute; left: 0; right: 0; bottom: -10px; height: 230px; pointer-events: none;
+  background: url("../assets/art/cloud-band.webp") no-repeat center bottom / max(100%, 1000px) auto; opacity: .95; }
+.intro__balloons { position: absolute; top: 4%; left: 2%; width: min(150px, 34vw); animation: floaty 7s ease-in-out infinite; pointer-events: none; filter: url(#f-cut); }
+.intro__bouquet { position: absolute; left: -4%; bottom: 40px; width: min(260px, 52vw); pointer-events: none; }
+.intro__bouquet, .hero__deco .bouquet { filter: url(#f-cut) drop-shadow(0 18px 24px rgba(8,6,30,.55)); -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent); mask-image: linear-gradient(to bottom, #000 92%, transparent); }
 .intro__eyebrow { position: relative; z-index: 2; font-size: clamp(40px, 12vw, 64px); transform: rotate(-4deg); }
 .intro__tap { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font-style: italic; font-size: 15px; color: var(--lav-2); animation: breathe 2.6s ease-in-out infinite; }
 .intro__tap svg { width: 14px; height: 14px; }
@@ -164,8 +165,8 @@ main, .nav, .player { position: relative; z-index: 2; }
    ============================================================ */
 .hero { position: relative; padding: calc(var(--nav-h) + 26px) 16px 120px; display: grid; gap: 34px; color: #fff; overflow: hidden; }
 .hero__deco { position: absolute; inset: 0; pointer-events: none; }
-.hero__deco .balloons { position: absolute; left: -6px; top: 64px; width: 96px; opacity: .95; animation: floaty 7s ease-in-out infinite; }
-.hero__deco .bouquet { position: absolute; z-index: 4; left: -16px; bottom: 70px; width: 170px; filter: drop-shadow(0 18px 22px rgba(8,6,30,.5)); }
+.hero__deco .balloons { position: absolute; left: -6px; top: 64px; width: 96px; opacity: .95; animation: floaty 7s ease-in-out infinite; filter: url(#f-cut); }
+.hero__deco .bouquet { position: absolute; z-index: 4; left: -16px; bottom: 70px; width: 170px; }
 .hero__text { position: relative; z-index: 3; text-align: center; padding: 0 6px; }
 .hero__crown { width: 48px; height: 33px; color: var(--gold); margin: 0 auto -4px; transform: rotate(-10deg); filter: drop-shadow(0 0 8px rgba(243,217,162,.75)); }
 .hero__hb { font-size: clamp(48px, 13vw, 84px); transform: rotate(-4deg); }
@@ -189,8 +190,8 @@ main, .nav, .player { position: relative; z-index: 2; }
 .note__pin { position: absolute; top: 8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #e9a1bf); }
 .note__title { font-style: italic; font-size: 17px; line-height: 1.45; text-align: center; }
 .note .checks li { font-style: italic; font-size: 15px; }
-.cloudbank { position: absolute; left: -2%; right: -2%; bottom: -4px; height: 170px; z-index: 2; pointer-events: none;
-  background: url("../assets/art/cloud-band.webp") repeat-x center bottom / auto 100%; }
+.cloudbank { position: absolute; left: 0; right: 0; bottom: -4px; height: 200px; z-index: 2; pointer-events: none;
+  background: url("../assets/art/cloud-band.webp") no-repeat center bottom / max(100%, 1000px) auto; }
 
 /* ============================================================
    GIẤY XÉ (mép xé tự nhiên)
