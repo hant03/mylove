@@ -8,7 +8,7 @@
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, C); }
   function svgUse(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function drive(id, w) { return /^https?:/.test(id) ? id : 'https://lh3.googleusercontent.com/d/' + id + '=w' + (w || 1000); }
+  function drive(id, w) { return /^(https?:|assets\/|\.\/)/.test(id) ? id : 'https://lh3.googleusercontent.com/d/' + id + '=w' + (w || 1000); }
 
   /* ---------- Đổ chữ ---------- */
   $$('[data-bind]').forEach(function (el) {
@@ -170,15 +170,52 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
-  /* ---------- Hiện dần khi cuộn ---------- */
+  /* ---------- Hiệu ứng khi cuộn (xuống lẫn lên) ---------- */
+  $$('.tile, .wish__photo, .thanks__photo').forEach(function (el, i) {
+    if (!el.hasAttribute('data-reveal')) { el.setAttribute('data-reveal', 'zoom'); el.style.setProperty('--d', (i % 6) * 0.07 + 's'); }
+  });
+  $$('.checks').forEach(function (ul) {
+    $$('li', ul).forEach(function (li, i) { li.setAttribute('data-reveal', 'left'); li.style.setProperty('--d', (0.15 + i * 0.08).toFixed(2) + 's'); });
+  });
   function startReveal() {
     var items = $$('[data-reveal]');
     if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+      es.forEach(function (e) {
+        var el = e.target;
+        if (e.isIntersecting) { el.classList.remove('from-top'); el.classList.add('is-in'); }
+        else {
+          // ra khỏi màn hình: đặt lại để lần sau cuộn tới lại chạy hiệu ứng, đúng chiều cuộn
+          el.classList.remove('is-in');
+          el.classList.toggle('from-top', e.boundingClientRect.top < 0);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
     items.forEach(function (el) { io.observe(el); });
   }
+
+  /* ---------- Thị sai (parallax) cho mây, hoa, bóng bay & ẩn/hiện thanh menu ---------- */
+  (function scrollFx() {
+    var px = $$('[data-parallax]'), lastY = window.scrollY, ticking = false;
+    function run() {
+      ticking = false;
+      var y = window.scrollY, vh = window.innerHeight;
+      if (!reduceMotion) px.forEach(function (el) {
+        var r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var c = r.top + r.height / 2 - vh / 2;
+        el.style.translate = '0 ' + (c * parseFloat(el.getAttribute('data-parallax'))).toFixed(1) + 'px';
+      });
+      if (document.body.classList.contains('is-open') && !links.classList.contains('is-open')) {
+        nav.classList.toggle('is-hidden', y > lastY + 4 && y > 240);
+        if (y < lastY - 4) nav.classList.remove('is-hidden');
+      }
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    window.addEventListener('resize', run);
+    run();
+  })();
 
   /* ============================================================
      NHẠC NỀN – MV chính thức trên YouTube (khung video phải hiển thị khi phát)
@@ -247,16 +284,22 @@
   })();
   $('#to-top').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
-  /* ---------- Mở thiệp ---------- */
+  /* ---------- Mở thiệp: bóc con dấu → nắp phong bì mở → thư trượt lên → vào thiệp ---------- */
+  var opened = false;
   $('#open-btn').addEventListener('click', function () {
-    play(); // trong cùng lần chạm để trình duyệt cho phép phát tiếng
-    var intro = $('#intro');
-    intro.classList.add('is-leaving');
-    document.body.classList.remove('is-locked');
-    document.body.classList.add('is-open');
-    window.scrollTo(0, 0);
-    setTimeout(startReveal, 200);
-    setTimeout(function () { intro.style.display = 'none'; }, 1100);
+    if (opened) return; opened = true;
+    play(); // ngay trong lần chạm để trình duyệt cho phép phát tiếng
+    var intro = $('#intro'), env = $('#envelope'), fast = reduceMotion ? 0 : 1;
+    env.classList.add('is-open');
+    setTimeout(function () { intro.classList.add('is-zoom'); }, 1700 * fast);
+    setTimeout(function () {
+      intro.classList.add('is-leaving');
+      document.body.classList.remove('is-locked');
+      document.body.classList.add('is-open');
+      window.scrollTo(0, 0);
+      startReveal();
+    }, 2200 * fast);
+    setTimeout(function () { intro.style.display = 'none'; }, 3400 * fast);
   });
 
   /* ============================================================
