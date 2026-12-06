@@ -214,7 +214,7 @@ main, .nav, .player { position: relative; z-index: 2; }
 .step__frame { position: relative; width: min(132px, 36vw); aspect-ratio: 1; margin: 0 auto; padding: 7px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm), 0 0 0 1px #e6def5; }
 .step__frame .ph { aspect-ratio: auto; height: 100%; border-radius: 50%; background: linear-gradient(160deg, #f7f2fd, #e3d9f6); }
 .step__frame .ph::before, .step__frame .ph::after { display: none; }
-.step__frame svg.step__icon { position: absolute; inset: 22%; width: 56%; height: 56%; }
+.step__frame svg.step__icon { position: absolute; inset: 24%; width: 52%; height: 52%; color: #8f7fc0; }
 .step__frame .ph.has-img + svg { display: none; }
 .step__title { margin-top: 12px; font-family: var(--f-hand); font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.2; }
 .step__date { margin-top: 3px; font-size: 14px; color: var(--muted); letter-spacing: .06em; }
@@ -379,6 +379,8 @@ body.is-open .player { transform: none; }
   .wrap { padding: 0 28px; }
   .hero { padding-left: 28px; padding-right: 28px; }
   .bouquet { width: 160px; height: 184px; left: -20px; }
+  .hero__media { grid-template-columns: auto auto; justify-content: center; align-items: start; gap: 10px; }
+  .note { justify-self: start; margin: 46px 0 0 -24px; }
   .teddy { left: 100px; width: 90px; height: 90px; }
   .journey__steps { grid-template-columns: repeat(4, 1fr); }
   .journey__steps::before { content: ""; position: absolute; left: 10%; right: 10%; top: 66px; border-top: 2px dashed rgba(107,102,148,.35); z-index: 0; }
@@ -401,54 +403,52 @@ body.is-open .player { transform: none; }
   :root { --nav-h: 64px; --player-h: 66px; }
   .nav { padding: 0 26px; }
   .nav__menu { display: none; }
-  .nav__links { position: static; display: flex; gap: 4px; min-width: 0; padding: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; margin-right: 12px; }
-  .nav__links a { padding: 6px 12px; font-size: 15px; position: relative; }
+  .nav__links { position: static; display: flex; gap: 2px; min-width: 0; padding: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; margin: 0 12px 0 auto; }
+  .nav__links a { padding: 6px 11px; font-size: 15px; position: relative; }
   .nav__links a.is-active { background: none; }
-  .nav__links a.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 1.5px; background: #fff; box-shadow: 0 0 8px #fff; }
+  .nav__links a.is-active::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 0; height: 1.5px; background: #fff; box-shadow: 0 0 8px #fff; }
   .nav__logo { margin-right: 0; flex: 0 0 auto; }
-  .nav__links { margin-left: auto; }
-
-  .hero { grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 20px; padding: calc(var(--nav-h) + 30px) 28px 110px; max-width: 1280px; margin: 0 auto; min-height: 720px; }
-  .hero__deco { position: relative; inset: auto; height: 100%; min-height: 520px; }
-  .balloon.b1 { left: 0; top: 0; width: 64px; height: 118px; }
-  .balloon.b2 { left: 56px; top: -14px; width: 54px; height: 100px; }
-  .bouquet { left: -30px; bottom: 30px; width: 230px; height: 264px; }
-  .teddy { left: 130px; bottom: 10px; width: 120px; height: 120px; }
-  .hero__text { text-align: center; }
-  .hero__media { grid-template-columns: 1fr auto; align-items: start; justify-items: stretch; gap: 0; }
-  .polaroid--hero { width: 100%; max-width: 360px; justify-self: end; }
-  .note { width: 230px; margin: 10px 0 0 -30px; justify-self: start; }
-
-  .journey { padding: 56px 0 60px; }
-  .journey__wrap { grid-template-columns: 300px 1fr; align-items: center; gap: 30px; }
-  .journey__head { text-align: left; }
-  .journey__quote { margin-left: 0; }
-  .script-title { font-size: 54px; }
-
-  .duo { padding: 70px 0; }
-  .duo__grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
-  .gallery { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 10px; padding: 30px 26px; }
-  .gallery__head { text-align: left; }
-  .gallery__grid { margin-top: 0; }
-  .card-night { padding: 34px 30px; }
-  .notebook__page { padding: 30px 28px; }
-
-  .finale { padding-top: 70px; }
-  .finale__grid { grid-template-columns: 1.05fr 1fr .8fr; align-items: center; }
-  .wish { grid-template-columns: 1fr; }
-  .wish__photo { position: absolute; right: -40px; top: 30px; width: 190px; }
-  .wish__text { padding-right: 140px; }
+  .script-title { font-size: 54px; white-space: nowrap; }
   .player { padding: 0 24px; gap: 12px; }
-  .player__thanks { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-hand); font-size: 19px; white-space: nowrap; color: #f1ecff; }
+  .player__thanks { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-family: var(--f-hand); font-size: 19px; white-space: nowrap; color: #f1ecff; }
   .player__thanks svg { width: 15px; height: 15px; }
   .player__info { max-width: 520px; display: flex; align-items: center; gap: 18px; }
   .player__title { flex: 0 0 auto; max-width: 240px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); }
   .player__bar { flex: 1; margin-top: 0; }
-  .player__thanks { margin-left: auto; }
+  .notebook__page { padding: 30px 28px; }
+  .card-night { padding: 34px 30px; }
+  .my24 { grid-template-columns: 1.25fr .75fr; }
+  .journey { padding: 56px 0 60px; }
 }
 
-@media (min-width: 1280px) {
-  .finale__grid { grid-template-columns: 1fr 1fr .75fr; }
+/* Máy tính màn rộng: bố cục nhiều cột như thiệp mẫu */
+@media (min-width: 1180px) {
+  .hero { grid-template-columns: 210px minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: calc(var(--nav-h) + 30px) 28px 120px; max-width: 1320px; margin: 0 auto; min-height: 740px; }
+  .hero__deco { position: relative; inset: auto; height: 100%; min-height: 540px; }
+  .balloon.b1 { left: 0; top: 0; width: 64px; height: 118px; }
+  .balloon.b2 { left: 56px; top: -14px; width: 54px; height: 100px; }
+  .bouquet { left: -30px; bottom: 30px; width: 220px; height: 252px; }
+  .teddy { left: 124px; bottom: 10px; width: 116px; height: 116px; }
+  .hero__hb { font-size: clamp(60px, 5.6vw, 84px); }
+  .hero__title { font-size: clamp(100px, 9.4vw, 140px); }
+  .hero__media { display: block; position: relative; padding: 0 110px 60px 0; }
+  .polaroid--hero { width: 100%; max-width: 360px; }
+  .note { position: absolute; right: 0; bottom: 0; width: 220px; margin: 0; }
+
+  .journey__wrap { grid-template-columns: 300px 1fr; align-items: center; gap: 30px; }
+  .journey__head { text-align: left; }
+  .journey__quote { margin-left: 0; }
+
+  .duo { padding: 70px 0; }
+  .duo__grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .gallery__head { display: grid; grid-template-columns: 1fr auto; align-items: end; text-align: left; column-gap: 12px; }
+  .gallery__head .script-title { grid-column: 1 / -1; }
+  .gallery__sub { margin: 4px 0 0; }
+
+  .finale { padding-top: 70px; }
+  .finale__grid { grid-template-columns: 1.15fr .85fr; align-items: center; }
+  .wish { grid-column: 1 / -1; grid-template-columns: 1fr 260px; padding: 34px 40px; }
+  .wish__photo { width: 230px; }
 }
 
 /* Điện thoại rất nhỏ */
