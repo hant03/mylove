@@ -84,7 +84,7 @@ main, .nav, .player { position: relative; z-index: 2; }
 
 /* ---------- Màn mở thiệp ---------- */
 .intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
-  background: radial-gradient(ellipse at 50% 30%, rgba(80, 70, 160, .55), rgba(16, 16, 40, .92) 70%);
+  background: radial-gradient(ellipse at 50% 30%, rgba(62, 54, 138, .96), rgba(16, 16, 40, .99) 70%);
   transition: opacity 1s var(--ease), visibility 1s; }
 .intro.is-leaving { opacity: 0; visibility: hidden; }
 .intro__card { position: relative; width: min(380px, 100%); padding: 40px 24px 30px; text-align: center; color: #fff;
@@ -92,8 +92,8 @@ main, .nav, .player { position: relative; z-index: 2; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 30px 60px -30px rgba(0,0,0,.6);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: rise 1.2s var(--ease) both; }
 .intro__crown { width: 52px; height: 36px; margin: 0 auto 6px; color: var(--gold); filter: drop-shadow(0 0 8px rgba(244,220,166,.8)); }
-.intro__hb { font-size: 44px; }
-.intro__title { font-size: 76px; margin-top: 6px; }
+.intro__hb { font-size: clamp(34px, 11vw, 44px); }
+.intro__title { font-size: clamp(54px, 17vw, 76px); margin-top: 6px; }
 .intro__to { margin-top: 16px; font-size: 19px; display: inline-flex; align-items: center; gap: 6px; }
 .intro__to svg { width: 16px; height: 16px; color: var(--pink); }
 .intro__date { margin-top: 4px; font-size: 14px; letter-spacing: .3em; color: var(--lav); }
@@ -149,7 +149,7 @@ main, .nav, .player { position: relative; z-index: 2; }
 /* ============================================================
    HERO
    ============================================================ */
-.hero { position: relative; padding: calc(var(--nav-h) + 26px) 16px 70px; display: grid; gap: 34px; color: #fff; }
+.hero { position: relative; padding: calc(var(--nav-h) + 26px) 16px 70px; display: grid; gap: 34px; color: #fff; overflow: hidden; }
 .hero__deco { position: absolute; inset: 0; pointer-events: none; }
 .balloon { position: absolute; width: 50px; height: 92px; opacity: .9; animation: floaty 7s ease-in-out infinite; }
 .balloon.b1 { left: -6px; top: 70px; }
@@ -336,7 +336,8 @@ body.is-open .player { transform: none; }
   background: rgba(24, 24, 56, .95); box-shadow: 0 20px 40px -20px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.12); color: #fff;
   transform-origin: 100% 100%; transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s; }
 .mv:not(.is-open) { opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92); }
-.mv__head { display: flex; align-items: center; gap: 8px; padding: 0 2px 6px 6px; font-size: 12.5px; }
+.mv__head { display: flex; align-items: center; gap: 8px; padding: 0 2px 6px 6px; font-size: 12.5px; cursor: grab; touch-action: none; user-select: none; }
+.mv.is-dragging { transition: none; }
 .mv__head > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mv__head button { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.12); }
 .mv__head svg { width: 13px; height: 13px; }
