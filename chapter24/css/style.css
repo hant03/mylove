@@ -15,8 +15,8 @@
   --pink: #f2a7c6;
   --pink-2: #e48aaf;
   --gold: #f3d9a2;
-  --f-script: "Great Vibes", cursive;
-  --f-body: "Lora", Georgia, "Times New Roman", serif;
+  --f-script: "Great Vibes", "Lora", Georgia, serif;
+  --f-body: "Lora", Georgia, "Times New Roman", "Segoe UI", Arial, serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --nav-h: 58px;
