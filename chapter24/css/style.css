@@ -86,7 +86,12 @@ main, .nav, .player { position: relative; z-index: 2; }
   background: url("../assets/art/cloud-band.webp") no-repeat center bottom / max(100%, 1000px) auto; opacity: .95; }
 .intro__balloons { position: absolute; top: 4%; left: 2%; width: min(150px, 34vw); animation: floaty 7s ease-in-out infinite; pointer-events: none; filter: url(#f-cut); }
 .intro__bouquet { position: absolute; left: -4%; bottom: 40px; width: min(260px, 52vw); pointer-events: none; }
-.intro__bouquet, .hero__deco .bouquet { filter: url(#f-cut) drop-shadow(0 18px 24px rgba(8,6,30,.55)); -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent); mask-image: linear-gradient(to bottom, #000 92%, transparent); }
+.intro__bouquet, .hero__deco .bouquet { filter: url(#f-cut) drop-shadow(0 18px 24px rgba(8,6,30,.55));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, #000 90%, transparent); mask-composite: intersect; }
+.intro__balloons, .hero__deco .balloons {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to bottom, #000 84%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to bottom, #000 84%, transparent); mask-composite: intersect; }
 .intro__eyebrow { position: relative; z-index: 2; font-size: clamp(40px, 12vw, 64px); transform: rotate(-4deg); }
 .intro__tap { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font-style: italic; font-size: 15px; color: var(--lav-2); animation: breathe 2.6s ease-in-out infinite; }
 .intro__tap svg { width: 14px; height: 14px; }
