@@ -3,7 +3,8 @@
    Chỉ cần sửa file này.
    - Ảnh: điền ID ảnh Google Drive (thư mục chia sẻ "Bất kỳ ai có đường liên kết").
      ID nằm trong link https://drive.google.com/file/d/<ID>/view
-     Để trống "" thì hiện khung ảnh minh họa.
+     Hiện đang dùng ảnh minh họa cắt từ thiệp mẫu (assets/art/ph-*.webp) –
+     thay bằng ID ảnh thật là xong.
    - Lưu bút: xem mục guestbook ở cuối file.
    ============================================================ */
 window.LOVE = {
@@ -23,10 +24,10 @@ window.LOVE = {
   journey: {
     quote: "Có những chặng đường, đi một mình sẽ nhanh hơn, nhưng đi cùng anh thì mới là hạnh phúc...",
     steps: [
-      { title: "Lần đầu gặp nhau", date: "", photo: "", icon: "coffee" },
-      { title: "Chính thức bên nhau", date: "", photo: "", icon: "hands" },
-      { title: "Những kỷ niệm đẹp", date: "", photo: "", icon: "flower" },
-      { title: "Cùng nhau đi xa hơn", date: "", photo: "", icon: "plane" }
+      { title: "Lần đầu gặp nhau", date: "", photo: "assets/art/ph-j1.webp", icon: "coffee" },
+      { title: "Chính thức bên nhau", date: "", photo: "assets/art/ph-j2.webp", icon: "hands" },
+      { title: "Những kỷ niệm đẹp", date: "", photo: "assets/art/ph-j3.webp", icon: "flower" },
+      { title: "Cùng nhau đi xa hơn", date: "", photo: "assets/art/ph-j4.webp", icon: "plane" }
     ]
   },
 
@@ -62,15 +63,19 @@ window.LOVE = {
 
   // Ảnh (ID Google Drive)
   photos: {
-    hero: "",
-    my24: "",
-    thank: "",
-    wish: "",
-    finale: ""
+    hero: "assets/art/ph-hero.webp",
+    my24: "assets/art/ph-my24.webp",
+    thank: "assets/art/ph-thank.webp",
+    wish: "assets/art/ph-wish.webp"
   },
   // Ảnh trong Gallery – 6 ảnh đầu hiện ngoài trang, bấm "Xem thêm" xem tất cả
   gallery: [
-    // { id: "<ID>", caption: "Chú thích" },
+    { id: "assets/art/ph-g1.webp", caption: "Hoàng hôn của chúng mình" },
+    { id: "assets/art/ph-g2.webp", caption: "Hoa anh tặng" },
+    { id: "assets/art/ph-g3.webp", caption: "Thành phố về đêm" },
+    { id: "assets/art/ph-g4.webp", caption: "Bạn gấu nhỏ" },
+    { id: "assets/art/ph-g5.webp", caption: "Hai cái bóng" },
+    { id: "assets/art/ph-g6.webp", caption: "Bánh sinh nhật" }
   ],
 
   // Nhạc nền: MV chính thức "The Nights" – Avicii trên YouTube
